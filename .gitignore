@@ -1,5 +1,5 @@
 # macOS Finder metadata
 .DS_Store
 
-# Development documentation
-dev-docs/
+# Nested Aurex EMS repository; tracked separately under aurex-energy/ems
+openems/
