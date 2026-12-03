@@ -6,7 +6,7 @@ Building an OpenEMS-based energy management platform for facilities in Kenya and
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/YOUR-LINKEDIN-HANDLE)
 [![Aurex EMS](https://img.shields.io/badge/Project-Aurex_EMS-2EA44F?style=flat&logo=github)](https://github.com/aurex-energy/ems)
-![Stack](https://img.shields.io/badge/Stack-Java_%7C_Kotlin_%7C_OSGi_%7C_OpenEMS_%7C_TypeScript-informational?style=flat)
+![Stack](https://img.shields.io/badge/Stack-Java_%7C_Gradle_%7C_OSGi_%7C_OpenEMS_%7C_TypeScript-informational?style=flat)
 
 ---
 
