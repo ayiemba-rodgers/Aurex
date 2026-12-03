@@ -1,8 +1,8 @@
 # Ayiemba Rodgers
 
-**Aurex Energy · Modular Energy Management Software**
+**Aurex Energy · Modular Energy Management Platform**
 
-Building an OpenEMS-based energy management platform for facilities in Kenya and across Africa—unifying solar, battery storage, EV charging, heat pumps, and time-of-use tariffs.
+Building an OpenEMS-based energy management system for facilities in Kenya and across Africa—unifying solar, battery storage, EV charging, heat pumps, and time-of-use tariffs.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/ayiemba-rodgers)
 [![Aurex EMS](https://img.shields.io/badge/Project-Aurex_EMS-2EA44F?style=flat&logo=github)](https://github.com/aurex-energy/ems)
@@ -14,9 +14,9 @@ Building an OpenEMS-based energy management platform for facilities in Kenya and
 
 ## Featured work
 
-**[Aurex EMS](https://github.com/aurex-energy/ems)** — Facility energy management system built.
-- **Modular Edge Control:** Orchestrates distributed energy resources (solar, storage, EV chargers, heat pumps) through OSGi bundles.
-- **Tariff-Aware Dispatch:** Optimizes load shifting and peak shaving against dynamic time-of-use electricity tariffs.
+**[Aurex](https://github.com/aurex-energy/ems)** — Facility energy management system.
+- **Modular Edge Control:** Orchestrates distributed energy resources (`solar`, `storage`, `EV chargers`, `heat pumps`) through OSGi bundles.
+- **Tariff-Aware Dispatch:** Optimizes `load shifting` and `peak shaving` against dynamic time-of-use electricity tariffs.
 - **Production-Grade Foundation:** Configured with Gradle/Kotlin build tooling, automated CI/CD workflows, and upstream OpenEMS parity.
 
 <details>
