@@ -1,61 +1,47 @@
-# Prepare Aurex GitHub baseline
+# Engineering Work Plan & Log
 
-**Date:** December 2, 2026  
-**Repository:** `aurex-energy/ems`  
-**Status:** Closed — [PR #2](https://github.com/aurex-energy/ems/pull/2) merged into `main`
+> **North Star:** Build a modular, OpenEMS-based facility energy management platform tailored for Kenyan and African commercial/industrial sites (Solar PV, BESS, EV charging, heat pumps, and Time-of-Use tariffs).
 
-## Goal
+---
 
-Adapt the imported OpenEMS GitHub configuration for Aurex and leave the
-repository safe to use before importing the build foundation.
+## 1. Active Sprint
 
-## Completed
+### In Progress (Now)
+- [ ] **Import core OpenEMS OSGi bundles & `.bndrun` configs** into [`aurex-energy/ems`](https://github.com/aurex-energy/ems) to enable full Gradle/Bnd build resolution.
+- [ ] **Verify local Edge runtime smoke test** once core bundles and `.bndrun` launch descriptors are in place.
 
-- Imported the upstream `.github` snapshot from OpenEMS `develop` at
-  `6352527cd770d063fb6dee335a75ac82d47e1dc1`; merged the import separately as
-  [PR #1](https://github.com/aurex-energy/ems/pull/1).
-- Gated build, release, Docker, and docs workflows to manual runs until their
-  build inputs are imported. Kept the stale-issue workflow active.
-- Pointed Docker publishing at `aurexcv/<image>` and
-  `ghcr.io/aurex-energy/<image>`, and docs publishing at
-  `aurex-energy/docs` on `main`.
-- Limited active Dependabot updates to GitHub Actions; preserved the Maven,
-  npm, and pip configurations for the next pull.
-- Updated issue and community-health guidance for Aurex, added PR and security
-  guidance, and removed the upstream Hacktoberfest template.
-- Adapted the review, test, and formatting skills for the current partial
-  checkout, including Bash commands and notes about missing Next Pull files.
-- Recorded imported-file customizations in `UPSTREAM.md`.
-- Protected `main` with PR-only changes and no force-pushes; enabled Dependabot
-  security updates. Configured the organization-level Codecov and Docker Hub
-  secrets for `ems`, added the `type/bug` and `type/enhancement` labels, and
-  gave `@aurex-energy/maintainers` repository access.
+### Up Next (Queue)
+- [ ] **Import `ui/` & `tools/integration_tests/`** and un-gate npm/pip Dependabot updates (currently gated per [`aurex-energy/ems` README](https://github.com/aurex-energy/ems/blob/main/README.md)).
+- [ ] **Activate CI/CD build & release workflows** in `.github/workflows` once build inputs are complete.
+- [ ] **Design Kenya Time-of-Use (ToU) tariff model** (e.g., KPLC commercial peak/off-peak schedules) as a custom OpenEMS controller/service.
 
-## Skills used
+### Blocked / Watching
+- *None currently* — Gradle wrapper, `cnf`, and `UPSTREAM.md` baseline are merged and green.
 
-- Git and GitHub branching, pull requests, and upstream provenance tracking.
-- GitHub Actions configuration, workflow gating, and full-SHA action pinning.
-- Dependabot ecosystem configuration.
-- Docker Hub and GitHub Container Registry publishing setup.
-- Repository security and governance: branch protection, CODEOWNERS, and
-  private vulnerability reporting.
-- Markdown and YAML documentation and validation.
+---
 
-## Day closed with
+## 2. Phased Delivery Roadmap
 
-- The upstream import and Aurex baseline are both merged into `main`.
-- Actionlint and YAML validation passed; no workflows ran for the baseline PR.
-- Build, release, Docker, and docs workflows remain manual-only; the current
-  workflow action references are pinned to full commit SHAs.
-- Aurex currently has no `develop` branch, so `main` is the integration target.
-- The portfolio root is the personal work log; `openems/` remains a separate,
-  excluded repository.
+| Phase | Scope | Status |
+| :--- | :--- | :--- |
+| **Phase 1: Build Foundation** | Repo setup, Gradle/Kotlin build tooling, `cnf`, upstream parity tracking ([`UPSTREAM.md`](https://github.com/aurex-energy/ems/blob/main/UPSTREAM.md)) | **Done** |
+| **Phase 2: Edge Core & Runtime** | Import core OpenEMS Edge bundles, `.bndrun` configs, and enable automated CI builds | **In Progress** |
+| **Phase 3: UI & Integration Suite** | Import Angular/TypeScript UI, integration tests, and Docker publishing pipeline | Planned |
+| **Phase 4: Regional Energy Logic** | Custom OpenEMS controllers for Kenyan ToU tariffs, solar+BESS peak shaving, and EV load management | Planned |
 
-## Next day's starting point
+---
 
-Create branch `import/gradle-cnf` and import the repository instructions and
-build foundation from upstream: `AGENTS.md`, the Gradle wrapper/build files,
-and `cnf/`. Review upstream publishing settings before re-enabling the Maven
-Dependabot block and Java build job.
+## 3. Architecture & Engineering Decisions (Mini-ADR)
 
-**NEXT: Gradle, cnf/ and AGENTS pull**
+*Keep short 2–3 line notes on major technical choices so future sessions and AI agents preserve context:*
+
+- **ADR-001 — Upstream OpenEMS Parity:** Track upstream OpenEMS imports explicitly via `UPSTREAM.md` and incremental PRs rather than a bulk dump, keeping build verification and license compliance (`AGPL-3.0` / `EPL-2.0`) clean at every step.
+- **ADR-002 — Gated Automation Until Full Import:** Keep build, Docker, and npm/pip Dependabot workflows gated until `.bndrun` and `ui/` land to avoid noisy CI failures during scaffolding.
+- **ADR-003 — Gitignored Local Working Copy:** Keep the nested `openems/` directory gitignored inside the portfolio repo so code execution stays in [`aurex-energy/ems`](https://github.com/aurex-energy/ems) while this repo stays fast and focused.
+
+---
+
+## 4. Shipped Log
+
+- **Dec 3, 2026** — Imported Gradle wrapper, `cnf`, and adapted upstream build guidance for Aurex EMS ([`aurex-energy/ems#4`](https://github.com/aurex-energy/ems/pull/4)).
+- **Dec 2, 2026** — Established portfolio baseline, `README.md`, and `AGENTS.md` workflow ([`Aurex#2`](https://github.com/ayiemba-rodgers/Aurex/pull/2)).
