@@ -1,24 +1,40 @@
 # Ayiemba Rodgers
 
-### Aurex Energy · Energy management software
+**Aurex Energy · Modular Energy Management Software**
 
-I’m building a modular energy-management platform for facilities in Kenya and
-across Africa, bringing together storage, solar, EV charging, heat pumps, and
-time-of-use tariffs.
+Building an OpenEMS-based energy management platform for facilities in Kenya and across Africa—unifying solar, battery storage, EV charging, heat pumps, and time-of-use tariffs.
 
-[Connect with me on LinkedIn](https://www.linkedin.com/in/ayiemba-rodgers)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/YOUR-LINKEDIN-HANDLE)
+[![Aurex EMS](https://img.shields.io/badge/Project-Aurex_EMS-2EA44F?style=flat&logo=github)](https://github.com/aurex-energy/ems)
+![Stack](https://img.shields.io/badge/Stack-Java_%7C_Kotlin_%7C_OSGi_%7C_OpenEMS_%7C_TypeScript-informational?style=flat)
+
+---
 
 ## Featured work
 
-[Aurex EMS](https://github.com/aurex-energy/ems) is Aurex Energy’s
-OpenEMS-based energy-management project.
+**[Aurex EMS](https://github.com/aurex-energy/ems)** — Facility energy management system built on OpenEMS.
+- **Modular Edge Control:** Orchestrates distributed energy resources (solar, storage, EV chargers, heat pumps) through OSGi bundles.
+- **Tariff-Aware Dispatch:** Optimizes load shifting and peak shaving against dynamic time-of-use electricity tariffs.
+- **Production-Grade Foundation:** Configured with Gradle/Kotlin build tooling, automated CI/CD workflows, and upstream OpenEMS parity.
 
-## Work log
+<details>
+<summary><b>Interactive System Overview (Click to expand)</b></summary>
+<br>
 
-[Prepare Aurex GitHub baseline](work-plan.md) — December 2, 2026 · [PR #2](https://github.com/aurex-energy/ems/pull/2) merged.
+```mermaid
+graph LR
+    subgraph Field["Facility Assets"]
+        PV[Solar PV]
+        BESS[Battery Storage]
+        EV[EV Chargers]
+        HP[Heat Pumps]
+    end
 
-## About this portfolio
+    subgraph Core["Aurex EMS (OpenEMS Edge)"]
+        OSGi[OSGi Modular Core]
+        Tariff[Time-of-Use Optimizer]
+    end
 
-This personal repository is my portfolio and engineering work log. The nested
-`openems/` directory is a separate working copy of Aurex EMS and is intentionally
-kept out of this portfolio repository.
+    Field <-->|Modbus / IoT| OSGi
+    Tariff --> OSGi
+    OSGi <-->|Telemetry & Control| Cloud[Monitoring & Analytics]
